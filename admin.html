@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - NANO-BUILDS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span class="nano-logo-text">NANO<span class="nano-suffix">-BUILDS</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> <span data-i18n="nav.dashboard">Home</span></a></li>
+                <li><a href="admin.html" class="active"><i class="fas fa-user-shield"></i> <span data-i18n="nav.admin">Admin</span></a></li>
+            </ul>
+            <div class="user-info">
+                <span><i class="fas fa-user-shield"></i> <span id="adminName"></span></span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="nav.logout">Logout</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <h1 data-i18n="admin.header.title"><i class="fas fa-user-shield"></i> Admin Portal</h1>
+            <p data-i18n="admin.header.desc">Manage and monitor the NANO-BUILDS System</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-user"></i>
+                <h2 data-i18n="admin.info.header">Admin Information</h2>
+            </div>
+            <div class="grid-2">
+                <div>
+                    <table class="material-table">
+                        <tr>
+                            <th>Field</th>
+                            <th>Value</th>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-user"></i> Name</td>
+                            <td>Manoj</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-envelope"></i> Email</td>
+                            <td>mumumumu1327@gmail.com</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-graduation-cap"></i> Course</td>
+                            <td>B.Tech CSE 2nd Year</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-university"></i> University</td>
+                            <td>Takshashila University</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-map-marker-alt"></i> Location</td>
+                            <td>Ongur, Tindivanam, Villupuram District, Tamil Nadu</td>
+                        </tr>
+                        <tr>
+                            <td><i class="fas fa-key"></i> Access Level</td>
+                            <td><span style="color: #e74c3c; font-weight: bold;">Administrator</span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <h3 data-i18n="admin.info.stats"><i class="fas fa-chart-bar"></i> System Statistics</h3>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>150+</h3>
+                            <p data-i18n="admin.stats.totalUsers">Total Users</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-project-diagram"></i>
+                            <h3>200+</h3>
+                            <p data-i18n="admin.stats.projectsCreated">Projects Created</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-image"></i>
+                            <h3>500+</h3>
+                            <p data-i18n="admin.stats.imagesGenerated">Images Generated</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calculator"></i>
+                            <h3>300+</h3>
+                            <p data-i18n="admin.stats.calculations">Calculations Done</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cog"></i>
+                <h2 data-i18n="admin.management.header">System Management</h2>
+            </div>
+            <div class="grid-3">
+                <div class="card" style="margin: 0;">
+                    <h3><i class="fas fa-database"></i> Database</h3>
+                    <p>Manage user data and projects</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                        <i class="fas fa-tools"></i> Manage Database
+                    </button>
+                </div>
+                <div class="card" style="margin: 0;">
+                    <h3><i class="fas fa-images"></i> Image Library</h3>
+                    <p>View and manage generated images</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                        <i class="fas fa-images"></i> View Library
+                    </button>
+                </div>
+                <div class="card" style="margin: 0;">
+                    <h3><i class="fas fa-chart-line"></i> Analytics</h3>
+                    <p>View system usage analytics</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                        <i class="fas fa-chart-bar"></i> View Analytics
+                    </button>
+                </div>
+                <div class="card" style="margin: 0;">
+                    <h3><i class="fas fa-envelope-open-text"></i> Mail Service</h3>
+                    <p>Resend API is connected through the Node mail service.</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="window.open('http://localhost:3001/api/mail/health', '_blank')">
+                        <i class="fas fa-heartbeat"></i> Check Mail API
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-list"></i>
+                <h2 data-i18n="admin.activity.header">Recent Activity</h2>
+            </div>
+            <table class="material-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2 hours ago</td>
+                        <td>User123</td>
+                        <td>Generated Design</td>
+                        <td>Modern 2-floor house</td>
+                    </tr>
+                    <tr>
+                        <td>5 hours ago</td>
+                        <td>User456</td>
+                        <td>Material Calculation</td>
+                        <td>30×40ft plot</td>
+                    </tr>
+                    <tr>
+                        <td>1 day ago</td>
+                        <td>User789</td>
+                        <td>Floor Plan Generated</td>
+                        <td>3 bedrooms, 2 bathrooms</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ===== MARKETPLACE REGISTRATIONS ===== -->
+        <div class="card" style="margin-top:30px;">
+            <div class="card-header" style="background:linear-gradient(135deg,#052e16,#166534);color:#fff;border-radius:10px;padding:16px 20px;">
+                <i class="fas fa-store" style="color:#4ade80;font-size:26px;margin-right:10px;"></i>
+                <h2 style="color:#fff;">Marketplace Registrations</h2>
+                <span id="regBadge" style="margin-left:auto;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:20px;font-size:13px;color:#fff;"></span>
+            </div>
+
+            <!-- Tabs -->
+            <div style="display:flex;border-bottom:2px solid #dcfce7;margin-bottom:20px;margin-top:10px;">
+                <div id="tabBuyerBtn" onclick="showRegTab('buyer')" style="padding:12px 28px;cursor:pointer;font-weight:700;font-size:14px;color:#16a34a;border-bottom:3px solid #16a34a;margin-bottom:-2px;">
+                    <i class="fas fa-user"></i> Buyers (<span id="buyerCount">0</span>)
+                </div>
+                <div id="tabSellerBtn" onclick="showRegTab('seller')" style="padding:12px 28px;cursor:pointer;font-weight:600;font-size:14px;color:#6b7280;border-bottom:3px solid transparent;margin-bottom:-2px;">
+                    <i class="fas fa-store"></i> Sellers / Dealers (<span id="sellerCount">0</span>)
+                </div>
+                <button onclick="clearAllRegs()" style="margin-left:auto;background:#fee2e2;border:none;color:#dc2626;padding:8px 18px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+
+            <!-- BUYERS TABLE -->
+            <div id="buyerTab">
+                <div id="buyerTableWrap"></div>
+            </div>
+
+            <!-- SELLERS TABLE -->
+            <div id="sellerTab" style="display:none;">
+                <div id="sellerTableWrap"></div>
+            </div>
+        </div>
+    </div><!-- end main-content -->
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p><i class="fas fa-graduation-cap"></i> <span data-i18n="footer.created">Created by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></p>
+        <div class="footer-links">
+            <a href="https://www.takshashilauniversity.ac.in" target="_blank"><i class="fas fa-university"></i> University</a>
+            <a href="https://www.coursera.org" target="_blank"><i class="fas fa-book"></i> Courses</a>
+            <a href="https://www.github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://www.stackoverflow.com" target="_blank"><i class="fab fa-stack-overflow"></i> Stack Overflow</a>
+            <a href="https://www.w3schools.com" target="_blank"><i class="fas fa-code"></i> W3Schools</a>
+        </div>
+    </footer>
+
+    <script src="language.js"></script>
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script src="admin.js"></script>
+    <script>
+    // ── MARKETPLACE REGISTRATIONS ADMIN ──────────────────────────
+    function loadRegs(){
+        const buyers  = JSON.parse(localStorage.getItem('mkt_buyers')  || '[]');
+        const sellers = JSON.parse(localStorage.getItem('mkt_sellers') || '[]');
+
+        document.getElementById('buyerCount').textContent  = buyers.length;
+        document.getElementById('sellerCount').textContent = sellers.length;
+        document.getElementById('regBadge').textContent    = `${buyers.length + sellers.length} Total Registrations`;
+
+        // Buyers table
+        const bWrap = document.getElementById('buyerTableWrap');
+        if(!buyers.length){
+            bWrap.innerHTML = '<p style="text-align:center;padding:30px;color:#9ca3af;font-size:15px;"><i class="fas fa-user-slash" style="font-size:32px;display:block;margin-bottom:10px;"></i> No buyer registrations yet.</p>';
+        } else {
+            bWrap.innerHTML = `
+            <div style="overflow-x:auto;">
+            <table class="material-table" style="font-size:13px;">
+                <thead><tr>
+                    <th>#</th><th>Name</th><th>Phone</th><th>Email</th>
+                    <th>District</th><th>Requirement</th><th>Address</th><th>Registered At</th><th>Action</th>
+                </tr></thead>
+                <tbody>${buyers.map((b,i)=>`
+                <tr>
+                    <td>${i+1}</td>
+                    <td><strong>${b.name}</strong></td>
+                    <td><a href="tel:${b.phone}" style="color:#16a34a;">${b.phone}</a></td>
+                    <td>${b.email||'—'}</td>
+                    <td>${b.district||'—'}</td>
+                    <td><span style="background:#dcfce7;color:#166534;border-radius:6px;padding:2px 8px;font-size:11px;">${b.reqType||'—'}</span></td>
+                    <td>${b.addr||'—'}</td>
+                    <td style="color:#6b7280;font-size:11px;">${b.registeredAt}</td>
+                    <td>
+                        <a href="https://wa.me/${(b.phone||'').replace(/\D/g,'')}" target="_blank" style="background:#25d366;color:#fff;padding:4px 10px;border-radius:6px;font-size:11px;text-decoration:none;"><i class="fab fa-whatsapp"></i> WA</a>
+                        <button onclick="deleteBuyer(${i})" style="background:#fee2e2;border:none;color:#dc2626;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;margin-left:4px;"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`).join('')}
+                </tbody>
+            </table></div>`;
+        }
+
+        // Sellers table
+        const sWrap = document.getElementById('sellerTableWrap');
+        if(!sellers.length){
+            sWrap.innerHTML = '<p style="text-align:center;padding:30px;color:#9ca3af;font-size:15px;"><i class="fas fa-store-slash" style="font-size:32px;display:block;margin-bottom:10px;"></i> No seller registrations yet.</p>';
+        } else {
+            sWrap.innerHTML = `
+            <div style="overflow-x:auto;">
+            <table class="material-table" style="font-size:13px;">
+                <thead><tr>
+                    <th>#</th><th>Business</th><th>Owner</th><th>Phone</th><th>Email</th>
+                    <th>GST</th><th>District</th><th>Materials</th><th>Website</th><th>Status</th><th>Registered</th><th>Action</th>
+                </tr></thead>
+                <tbody>${sellers.map((s,i)=>`
+                <tr>
+                    <td>${i+1}</td>
+                    <td><strong>${s.name}</strong></td>
+                    <td>${s.owner||'—'}</td>
+                    <td><a href="tel:${s.phone}" style="color:#16a34a;">${s.phone}</a></td>
+                    <td>${s.email||'—'}</td>
+                    <td style="color:#6b7280;">${s.gst||'—'}</td>
+                    <td>${s.district||'—'}</td>
+                    <td><span style="font-size:11px;color:#374151;">${s.mats||'—'}</span></td>
+                    <td>${s.web?`<a href="${s.web}" target="_blank" style="color:#3b82f6;font-size:11px;">${s.web}</a>`:'—'}</td>
+                    <td>
+                        <select onchange="updateSellerStatus(${i},this.value)" style="padding:3px 8px;border-radius:6px;border:1px solid #d1fae5;font-size:11px;cursor:pointer;">
+                            <option ${s.status==='Pending'?'selected':''}>Pending</option>
+                            <option ${s.status==='Verified'?'selected':''}>Verified</option>
+                            <option ${s.status==='Rejected'?'selected':''}>Rejected</option>
+                        </select>
+                    </td>
+                    <td style="color:#6b7280;font-size:11px;">${s.registeredAt}</td>
+                    <td>
+                        <a href="https://wa.me/${(s.phone||'').replace(/\D/g,'')}" target="_blank" style="background:#25d366;color:#fff;padding:4px 10px;border-radius:6px;font-size:11px;text-decoration:none;"><i class="fab fa-whatsapp"></i></a>
+                        <button onclick="deleteSeller(${i})" style="background:#fee2e2;border:none;color:#dc2626;padding:4px 10px;border-radius:6px;font-size:11px;cursor:pointer;margin-left:4px;"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>`).join('')}
+                </tbody>
+            </table></div>`;
+        }
+    }
+
+    function showRegTab(tab){
+        document.getElementById('buyerTab').style.display  = tab==='buyer'  ? 'block' : 'none';
+        document.getElementById('sellerTab').style.display = tab==='seller' ? 'block' : 'none';
+        const bBtn = document.getElementById('tabBuyerBtn');
+        const sBtn = document.getElementById('tabSellerBtn');
+        if(tab==='buyer'){
+            bBtn.style.color='#16a34a'; bBtn.style.borderBottomColor='#16a34a';
+            sBtn.style.color='#6b7280'; sBtn.style.borderBottomColor='transparent';
+        } else {
+            sBtn.style.color='#16a34a'; sBtn.style.borderBottomColor='#16a34a';
+            bBtn.style.color='#6b7280'; bBtn.style.borderBottomColor='transparent';
+        }
+    }
+
+    function deleteBuyer(idx){
+        if(!confirm('Delete this buyer?')) return;
+        const b = JSON.parse(localStorage.getItem('mkt_buyers')||'[]');
+        b.splice(idx,1);
+        localStorage.setItem('mkt_buyers', JSON.stringify(b));
+        loadRegs();
+    }
+    function deleteSeller(idx){
+        if(!confirm('Delete this seller?')) return;
+        const s = JSON.parse(localStorage.getItem('mkt_sellers')||'[]');
+        s.splice(idx,1);
+        localStorage.setItem('mkt_sellers', JSON.stringify(s));
+        loadRegs();
+    }
+    function updateSellerStatus(idx, status){
+        const s = JSON.parse(localStorage.getItem('mkt_sellers')||'[]');
+        if(s[idx]) { s[idx].status = status; localStorage.setItem('mkt_sellers', JSON.stringify(s)); }
+    }
+    function clearAllRegs(){
+        if(!confirm('Clear ALL buyer and seller registrations?')) return;
+        localStorage.removeItem('mkt_buyers');
+        localStorage.removeItem('mkt_sellers');
+        loadRegs();
+    }
+
+    document.addEventListener('DOMContentLoaded', loadRegs);
+    // Refresh every 10 seconds to pick up new registrations
+    setInterval(loadRegs, 10000);
+    </script>
+</body>
+</html>

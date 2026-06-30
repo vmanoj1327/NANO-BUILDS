@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land & Area Input - NANO-BUILDS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span class="nano-logo-text">NANO<span class="nano-suffix">-BUILDS</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> <span data-i18n="nav.dashboard">Home</span></a></li>
+                <li><a href="ai-design.html"><i class="fas fa-magic"></i> <span data-i18n="nav.aiDesign">AI Design</span></a></li>
+                <li><a href="land-input.html" class="active"><i class="fas fa-ruler-combined"></i> <span data-i18n="nav.landInput">Land Input</span></a></li>
+                <li><a href="image-transform.html"><i class="fas fa-image"></i> <span data-i18n="nav.imageTransform">Image Transform</span></a></li>
+                <li><a href="interior-design.html"><i class="fas fa-couch"></i> <span data-i18n="nav.interior">Interior</span></a></li>
+                <li><a href="3d-visualization.html"><i class="fas fa-cube"></i> <span data-i18n="nav.3dView">3D View</span></a></li>
+                <li><a href="materials.html"><i class="fas fa-calculator"></i> <span data-i18n="nav.materials">Materials</span></a></li>
+                <li><a href="floor-plan.html"><i class="fas fa-drafting-compass"></i> <span data-i18n="nav.floorPlan">Floor Plan</span></a></li>
+                <li><a href="builders.html"><i class="fas fa-handshake"></i> <span data-i18n="nav.builders">Builders</span></a></li>
+                <li><a href="marketplace.html"><i class="fas fa-store"></i> <span>Marketplace</span></a></li>
+                <li><a href="nano-news.html"><i class="fas fa-newspaper"></i> <span>NANO-NEWS</span></a></li>
+                <li><a href="admin.html" id="adminLink" style="display: none;"><i class="fas fa-user-shield"></i> <span data-i18n="nav.admin">Admin</span></a></li>
+            </ul>
+            <div class="user-info">
+                <select id="languageSelectNav" onchange="changeLanguage(this.value)" class="language-select">
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="ta">🇮🇳 TA</option>
+                    <option value="te">🇮🇳 TE</option>
+                    <option value="ml">🇮🇳 ML</option>
+                    <option value="hi">🇮🇳 HI</option>
+                    <option value="bn">🇮🇳 BN</option>
+                </select>
+                <span><i class="fas fa-user"></i> <span id="usernameDisplay"></span></span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="nav.logout">Logout</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header page-land">
+            <h1 data-i18n="nav.landInput"><i class="fas fa-ruler-combined"></i> <i class="fas fa-map-marked-alt"></i> Land & Area Input</h1>
+            <p data-i18n="land.header.desc"><i class="fas fa-info-circle"></i> Enter your land details to get optimized building designs</p>
+            <div class="header-badges">
+                <span data-i18n="land.badge.units"><i class="fas fa-calculator"></i> Auto Calculate</span>
+                <span data-i18n="land.badge.optimal"><i class="fas fa-chart-area"></i> Area Analysis</span>
+                <span data-i18n="land.badge.ready"><i class="fas fa-home"></i> Optimized Design</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-map-marked-alt"></i>
+                <h2 data-i18n="land.form.header">Land Details</h2>
+            </div>
+            <form id="landForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="form.length"><i class="fas fa-ruler"></i> Land Length (ft)</label>
+                        <input type="number" id="landLength" placeholder="30" min="10" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form.breadth"><i class="fas fa-ruler"></i> Land Breadth (ft)</label>
+                        <input type="number" id="landBreadth" placeholder="40" min="10" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-calculator"></i> Total Area (sq.ft)</label>
+                        <input type="number" id="totalArea" placeholder="Auto-calculated" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-shapes"></i> Plot Type</label>
+                        <select id="plotType">
+                            <option value="rectangular">Rectangular</option>
+                            <option value="irregular">Irregular</option>
+                            <option value="corner">Corner Plot</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-compass"></i> Road Facing Direction</label>
+                        <select id="roadFacing">
+                            <option value="north">North</option>
+                            <option value="south">South</option>
+                            <option value="east">East</option>
+                            <option value="west">West</option>
+                            <option value="northeast">North-East</option>
+                            <option value="northwest">North-West</option>
+                            <option value="southeast">South-East</option>
+                            <option value="southwest">South-West</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-layer-group"></i> Number of Floors</label>
+                        <select id="floors">
+                            <option value="1">1 Floor</option>
+                            <option value="2" selected>2 Floors</option>
+                            <option value="3">3 Floors</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-calculator"></i> <span data-i18n="common.calculate">Calculate & Generate Design</span>
+                </button>
+            </form>
+        </div>
+
+        <div id="landResults" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-chart-area"></i>
+                    <h2>Land Analysis</h2>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h3>Land Specifications</h3>
+                        <table class="material-table">
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Value</th>
+                            </tr>
+                            <tr>
+                                <td>Length</td>
+                                <td id="resultLength">-</td>
+                            </tr>
+                            <tr>
+                                <td>Breadth</td>
+                                <td id="resultBreadth">-</td>
+                            </tr>
+                            <tr>
+                                <td>Total Area</td>
+                                <td id="resultArea">-</td>
+                            </tr>
+                            <tr>
+                                <td>Plot Type</td>
+                                <td id="resultPlotType">-</td>
+                            </tr>
+                            <tr>
+                                <td>Road Facing</td>
+                                <td id="resultRoadFacing">-</td>
+                            </tr>
+                            <tr>
+                                <td>Vaastu Rating</td>
+                                <td id="vaastuRating">
+                                    <span class="badge badge-success">Excellent</span>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div>
+                        <h3>Recommended Building Area</h3>
+                        <table class="material-table">
+                            <tr>
+                                <th>Floor</th>
+                                <th>Built-up Area (sq.ft)</th>
+                            </tr>
+                            <tr>
+                                <td>Ground Floor</td>
+                                <td id="groundFloorArea">-</td>
+                            </tr>
+                            <tr>
+                                <td>First Floor</td>
+                                <td id="firstFloorArea">-</td>
+                            </tr>
+                            <tr>
+                                <td>Total Built-up</td>
+                                <td id="totalBuiltArea">-</td>
+                            </tr>
+                            <tr>
+                                <td>Open Space</td>
+                                <td id="openSpace">-</td>
+                            </tr>
+                            <tr>
+                                <td>Green Space Index</td>
+                                <td id="greenSpace">-</td>
+                            </tr>
+                            <tr>
+                                <td>FAR (Estimate)</td>
+                                <td id="farEstimate">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-home"></i>
+                    <h2>Optimized Design Preview</h2>
+                </div>
+                <img id="landDesignImage" class="result-image" alt="Land-based Design">
+                <div class="download-buttons">
+                    <button class="btn btn-download" onclick="downloadLandDesign()">
+                        <i class="fas fa-download"></i> <span data-i18n="common.download">Download Design</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p><i class="fas fa-graduation-cap"></i> <span data-i18n="footer.created">Created by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></p>
+        <div class="footer-links">
+            <a href="https://www.takshashilauniversity.ac.in" target="_blank"><i class="fas fa-university"></i> University</a>
+            <a href="https://www.coursera.org" target="_blank"><i class="fas fa-book"></i> Courses</a>
+            <a href="https://www.github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://www.stackoverflow.com" target="_blank"><i class="fab fa-stack-overflow"></i> Stack Overflow</a>
+            <a href="https://www.w3schools.com" target="_blank"><i class="fas fa-code"></i> W3Schools</a>
+        </div>
+    </footer>
+
+    <script src="language.js"></script>
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script src="image-generator.js"></script>
+    <script src="land-input.js"></script>
+    <script>
+        function changeLanguage(lang) {
+            try {
+                if (typeof setLanguage === 'function') {
+                    setLanguage(lang);
+                } else {
+                    localStorage.setItem('selectedLanguage', lang);
+                }
+                setTimeout(function() {
+                    location.reload();
+                }, 100);
+            } catch (error) {
+                console.error('Error changing language:', error);
+                localStorage.setItem('selectedLanguage', lang);
+                location.reload();
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+            const langSelect = document.getElementById('languageSelectNav');
+            if (langSelect) {
+                langSelect.value = savedLang;
+            }
+        });
+    </script>
+</body>
+</html>

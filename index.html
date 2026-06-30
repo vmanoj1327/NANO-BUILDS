@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NANO-BUILDS - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+    <div id="pageLoader" class="page-loader">
+        <div class="loader-content">
+            <i class="fas fa-spinner"></i>
+            <p data-i18n="common.loading" style="margin-top: 20px; color: var(--primary-color);">Loading...</p>
+        </div>
+    </div>
+    <div class="language-selector-top">
+        <select id="languageSelect" onchange="changeLanguage(this.value)">
+            <option value="en">🇬🇧 English</option>
+            <option value="ta">🇮🇳 Tamil</option>
+            <option value="te">🇮🇳 Telugu</option>
+            <option value="ml">🇮🇳 Malayalam</option>
+            <option value="hi">🇮🇳 Hindi</option>
+            <option value="bn">🇮🇳 Bengali</option>
+        </select>
+    </div>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-section">
+                <div class="nano-logo-main">
+                    <span class="nano">NANO</span><span class="builds">-BUILDS</span>
+                </div>
+                <div class="nano-brand-line"></div>
+                <p data-i18n="login.tagline">Advanced AI Construction & 3D Design Systems</p>
+                <div class="logo-badges">
+                    <span data-i18n="login.badge.ai"><i class="fas fa-award"></i> AI Powered</span>
+                    <span data-i18n="login.badge.pro"><i class="fas fa-certificate"></i> Professional</span>
+                </div>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" data-i18n="common.username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Password" data-i18n="common.password" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> <span data-i18n="common.login">Login</span>
+                </button>
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+            <div class="login-info">
+                <p data-i18n="login.info"><i class="fas fa-info-circle"></i> Default: Username: <strong>manoj</strong> | Password: <strong>manoj123</strong></p>
+            </div>
+        </div>
+    </div>
+    <footer class="main-footer">
+        <p><i class="fas fa-graduation-cap"></i> <span data-i18n="footer.created">Created by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></p>
+        <div class="footer-links">
+            <a href="https://www.takshashilauniversity.ac.in" target="_blank"><i class="fas fa-university"></i> University</a>
+            <a href="https://www.coursera.org" target="_blank"><i class="fas fa-book"></i> Courses</a>
+            <a href="https://www.github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://www.stackoverflow.com" target="_blank"><i class="fab fa-stack-overflow"></i> Stack Overflow</a>
+            <a href="https://www.w3schools.com" target="_blank"><i class="fas fa-code"></i> W3Schools</a>
+        </div>
+    </footer>
+    <script src="language.js"></script>
+    <script src="common.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        function changeLanguage(lang) {
+            try {
+                if (typeof setLanguage === 'function') {
+                    setLanguage(lang);
+                    setTimeout(function() {
+                        location.reload();
+                    }, 100);
+                } else {
+                    localStorage.setItem('selectedLanguage', lang);
+                    location.reload();
+                }
+            } catch (error) {
+                console.error('Error changing language:', error);
+                localStorage.setItem('selectedLanguage', lang);
+                location.reload();
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Hide loader
+                const loader = document.getElementById('pageLoader');
+                if (loader) {
+                    setTimeout(function() {
+                        loader.classList.add('hidden');
+                        setTimeout(function() {
+                            loader.style.display = 'none';
+                        }, 300);
+                    }, 500);
+                }
+                
+                const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+                const langSelect = document.getElementById('languageSelect');
+                if (langSelect) {
+                    langSelect.value = savedLang;
+                }
+                
+                // Initialize language
+                if (typeof initializeLanguage === 'function') {
+                    initializeLanguage();
+                }
+            } catch (error) {
+                console.error('Error in page initialization:', error);
+                const loader = document.getElementById('pageLoader');
+                if (loader) {
+                    loader.classList.add('hidden');
+                }
+            }
+        });
+        
+        // Hide loader if page takes too long
+        setTimeout(function() {
+            const loader = document.getElementById('pageLoader');
+            if (loader) {
+                loader.classList.add('hidden');
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

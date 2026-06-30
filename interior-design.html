@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interior Design - NANO-BUILDS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span class="nano-logo-text">NANO<span class="nano-suffix">-BUILDS</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> <span data-i18n="nav.dashboard">Home</span></a></li>
+                <li><a href="ai-design.html"><i class="fas fa-magic"></i> <span data-i18n="nav.aiDesign">AI Design</span></a></li>
+                <li><a href="land-input.html"><i class="fas fa-ruler-combined"></i> <span data-i18n="nav.landInput">Land Input</span></a></li>
+                <li><a href="image-transform.html"><i class="fas fa-image"></i> <span data-i18n="nav.imageTransform">Image Transform</span></a></li>
+                <li><a href="interior-design.html" class="active"><i class="fas fa-couch"></i> <span data-i18n="nav.interior">Interior</span></a></li>
+                <li><a href="3d-visualization.html"><i class="fas fa-cube"></i> <span data-i18n="nav.3dView">3D View</span></a></li>
+                <li><a href="materials.html"><i class="fas fa-calculator"></i> <span data-i18n="nav.materials">Materials</span></a></li>
+                <li><a href="floor-plan.html"><i class="fas fa-drafting-compass"></i> <span data-i18n="nav.floorPlan">Floor Plan</span></a></li>
+                <li><a href="builders.html"><i class="fas fa-handshake"></i> <span data-i18n="nav.builders">Builders</span></a></li>
+                <li><a href="marketplace.html"><i class="fas fa-store"></i> <span>Marketplace</span></a></li>
+                <li><a href="nano-news.html"><i class="fas fa-newspaper"></i> <span>NANO-NEWS</span></a></li>
+                <li><a href="admin.html" id="adminLink" style="display: none;"><i class="fas fa-user-shield"></i> <span data-i18n="nav.admin">Admin</span></a></li>
+            </ul>
+            <div class="user-info">
+                <select id="languageSelectNav" onchange="changeLanguage(this.value)" class="language-select">
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="ta">🇮🇳 TA</option>
+                    <option value="te">🇮🇳 TE</option>
+                    <option value="ml">🇮🇳 ML</option>
+                    <option value="hi">🇮🇳 HI</option>
+                    <option value="bn">🇮🇳 BN</option>
+                </select>
+                <span><i class="fas fa-user"></i> <span id="usernameDisplay"></span></span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="nav.logout">Logout</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header page-interior">
+            <h1 data-i18n="nav.interior"><i class="fas fa-couch"></i> <i class="fas fa-palette"></i> Interior Design & Object Insertion</h1>
+            <p data-i18n="interior.header.desc"><i class="fas fa-info-circle"></i> Design and customize interior spaces with furniture and decor</p>
+            <div class="header-badges">
+                <span data-i18n="interior.badge.furniture"><i class="fas fa-couch"></i> Furniture</span>
+                <span data-i18n="interior.badge.lighting"><i class="fas fa-lightbulb"></i> Lighting</span>
+                <span data-i18n="interior.badge.customize"><i class="fas fa-paint-brush"></i> Customize</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-pencil-alt"></i>
+                <h2 data-i18n="interior.form.header">Interior Design Options</h2>
+            </div>
+            <form id="interiorForm">
+                <div class="form-group">
+                    <label data-i18n="form.roomType"><i class="fas fa-home"></i> Room Type</label>
+                    <select id="roomType">
+                        <option value="living">Living Room</option>
+                        <option value="bedroom">Bedroom</option>
+                        <option value="kitchen">Kitchen</option>
+                        <option value="bathroom">Bathroom</option>
+                        <option value="dining">Dining Room</option>
+                        <option value="study">Study Room</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="form.prompt"><i class="fas fa-comments"></i> Design Prompt</label>
+                    <textarea id="interiorPrompt" rows="4" placeholder="Example: Modern living room with sofa, coffee table, TV unit, and contemporary lighting" data-i18n="design.form.desc_placeholder"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="form.style"><i class="fas fa-palette"></i> Color Scheme</label>
+                        <select id="colorScheme">
+                            <option value="modern">Modern</option>
+                            <option value="warm">Warm</option>
+                            <option value="cool">Cool</option>
+                            <option value="neutral">Neutral</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-ruler"></i> Room Size (sq.ft)</label>
+                        <input type="number" id="roomSize" placeholder="200" min="50" step="10">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-magic"></i> <span data-i18n="common.generate">Generate Interior Design</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cube"></i>
+                <h2 data-i18n="interior.manual.header">Add Objects Manually</h2>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label data-i18n="interior.manual.furniture"><i class="fas fa-couch"></i> Furniture</label>
+                    <select id="furnitureSelect" multiple style="height: 150px;">
+                        <option value="sofa">Sofa</option>
+                        <option value="chair">Chair</option>
+                        <option value="table">Table</option>
+                        <option value="bed">Bed</option>
+                        <option value="wardrobe">Wardrobe</option>
+                        <option value="cupboard">Cupboard</option>
+                        <option value="tv-unit">TV Unit</option>
+                        <option value="dining-table">Dining Table</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="interior.manual.doors"><i class="fas fa-door-open"></i> Doors & Windows</label>
+                    <select id="doorsWindowsSelect" multiple style="height: 150px;">
+                        <option value="door">Door</option>
+                        <option value="window">Window</option>
+                        <option value="sliding-door">Sliding Door</option>
+                        <option value="french-window">French Window</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="interior.manual.lighting"><i class="fas fa-lightbulb"></i> Lighting & Decor</label>
+                    <select id="lightingSelect" multiple style="height: 150px;">
+                        <option value="chandelier">Chandelier</option>
+                        <option value="pendant">Pendant Light</option>
+                        <option value="wall-light">Wall Light</option>
+                        <option value="table-lamp">Table Lamp</option>
+                        <option value="curtains">Curtains</option>
+                        <option value="paintings">Paintings</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label data-i18n="interior.manual.material"><i class="fas fa-palette"></i> Material</label>
+                    <select id="materialType">
+                        <option value="wood">Wood</option>
+                        <option value="glass">Glass</option>
+                        <option value="metal">Metal</option>
+                        <option value="fabric">Fabric</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="interior.manual.size"><i class="fas fa-expand-arrows-alt"></i> Size</label>
+                    <select id="objectSize">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="addObjects()">
+                <i class="fas fa-plus"></i> <span data-i18n="interior.manual.btn">Add Selected Objects</span>
+            </button>
+        </div>
+
+        <div id="interiorResults" class="result-container hidden">
+            <h2 style="margin-bottom: 20px;" data-i18n="interior.results.header"><i class="fas fa-check-circle"></i> Interior Design Result</h2>
+            <img id="interiorDesignImage" class="result-image" alt="Interior Design">
+            <div class="download-buttons">
+                <button class="btn btn-download" onclick="downloadInterior()">
+                    <i class="fas fa-download"></i> <span data-i18n="common.download">Download Interior Design</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p><i class="fas fa-graduation-cap"></i> <span data-i18n="footer.created">Created by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></p>
+        <div class="footer-links">
+            <a href="https://www.takshashilauniversity.ac.in" target="_blank"><i class="fas fa-university"></i> University</a>
+            <a href="https://www.coursera.org" target="_blank"><i class="fas fa-book"></i> Courses</a>
+            <a href="https://www.github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://www.stackoverflow.com" target="_blank"><i class="fab fa-stack-overflow"></i> Stack Overflow</a>
+            <a href="https://www.w3schools.com" target="_blank"><i class="fas fa-code"></i> W3Schools</a>
+        </div>
+    </footer>
+
+    <script src="language.js"></script>
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script src="image-generator.js"></script>
+    <script src="interior-design.js"></script>
+    <script>
+        function changeLanguage(lang) {
+            try {
+                if (typeof setLanguage === 'function') {
+                    setLanguage(lang);
+                } else {
+                    localStorage.setItem('selectedLanguage', lang);
+                }
+                setTimeout(function() {
+                    location.reload();
+                }, 100);
+            } catch (error) {
+                console.error('Error changing language:', error);
+                localStorage.setItem('selectedLanguage', lang);
+                location.reload();
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+            const langSelect = document.getElementById('languageSelectNav');
+            if (langSelect) {
+                langSelect.value = savedLang;
+            }
+        });
+    </script>
+</body>
+</html>

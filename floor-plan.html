@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floor Plan & Technical Drawings - NANO-BUILDS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span class="nano-logo-text">NANO<span class="nano-suffix">-BUILDS</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> <span data-i18n="nav.dashboard">Home</span></a></li>
+                <li><a href="ai-design.html"><i class="fas fa-magic"></i> <span data-i18n="nav.aiDesign">AI Design</span></a></li>
+                <li><a href="land-input.html"><i class="fas fa-ruler-combined"></i> <span data-i18n="nav.landInput">Land Input</span></a></li>
+                <li><a href="image-transform.html"><i class="fas fa-image"></i> <span data-i18n="nav.imageTransform">Image Transform</span></a></li>
+                <li><a href="interior-design.html"><i class="fas fa-couch"></i> <span data-i18n="nav.interior">Interior</span></a></li>
+                <li><a href="3d-visualization.html"><i class="fas fa-cube"></i> <span data-i18n="nav.3dView">3D View</span></a></li>
+                <li><a href="materials.html"><i class="fas fa-calculator"></i> <span data-i18n="nav.materials">Materials</span></a></li>
+                <li><a href="floor-plan.html" class="active"><i class="fas fa-drafting-compass"></i> <span data-i18n="nav.floorPlan">Floor Plan</span></a></li>
+                <li><a href="builders.html"><i class="fas fa-handshake"></i> <span data-i18n="nav.builders">Builders</span></a></li>
+                <li><a href="marketplace.html"><i class="fas fa-store"></i> <span>Marketplace</span></a></li>
+                <li><a href="nano-news.html"><i class="fas fa-newspaper"></i> <span>NANO-NEWS</span></a></li>
+                <li><a href="admin.html" id="adminLink" style="display: none;"><i class="fas fa-user-shield"></i> <span data-i18n="nav.admin">Admin</span></a></li>
+            </ul>
+            <div class="user-info">
+                <select id="languageSelectNav" onchange="changeLanguage(this.value)" class="language-select">
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="ta">🇮🇳 TA</option>
+                    <option value="te">🇮🇳 TE</option>
+                    <option value="ml">🇮🇳 ML</option>
+                    <option value="hi">🇮🇳 HI</option>
+                    <option value="bn">🇮🇳 BN</option>
+                </select>
+                <span><i class="fas fa-user"></i> <span id="usernameDisplay"></span></span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span data-i18n="nav.logout">Logout</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header page-floorplan">
+            <h1 data-i18n="floor.header.title"><i class="fas fa-drafting-compass"></i> <i class="fas fa-draw-polygon"></i> Floor Plan & Technical Drawings</h1>
+            <p data-i18n="floor.header.desc"><i class="fas fa-info-circle"></i> Generate 2D floor plans, electrical layouts, and technical drawings</p>
+            <div class="header-badges">
+                <span data-i18n="floor.badge.plans"><i class="fas fa-home"></i> Floor Plans</span>
+                <span data-i18n="floor.badge.electric"><i class="fas fa-bolt"></i> Electrical</span>
+                <span data-i18n="floor.badge.pdf"><i class="fas fa-file-pdf"></i> PDF Export</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cog"></i>
+                <h2 data-i18n="floor.form.header">Generate Floor Plan</h2>
+            </div>
+            <form id="floorPlanForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="form.length"><i class="fas fa-ruler"></i> Plot Length (ft)</label>
+                        <input type="number" id="planLength" placeholder="30" min="10" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form.breadth"><i class="fas fa-ruler"></i> Plot Breadth (ft)</label>
+                        <input type="number" id="planBreadth" placeholder="40" min="10" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form.floor"><i class="fas fa-layer-group"></i> Floor</label>
+                        <select id="planFloor">
+                            <option value="ground">Ground Floor</option>
+                            <option value="first">First Floor</option>
+                            <option value="second">Second Floor</option>
+                            <option value="all">All Floors</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="form.bedrooms"><i class="fas fa-bed"></i> Number of Bedrooms</label>
+                        <input type="number" id="planBedrooms" value="3" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="form.bathrooms"><i class="fas fa-bath"></i> Number of Bathrooms</label>
+                        <input type="number" id="planBathrooms" value="2" min="1" max="5">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-magic"></i> <span data-i18n="floor.form.btn">Generate Floor Plan</span>
+                </button>
+            </form>
+            <div id="planLoader" class="hidden">
+                <div class="loader"></div>
+                <p style="text-align: center; margin-top: 20px;" data-i18n="floor.loader.text">Generating NANO-BUILDS floor plans... This may take a few moments.</p>
+            </div>
+        </div>
+
+        <div id="floorPlanResults" class="hidden">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-home"></i>
+                    <h2>2D Floor Plan</h2>
+                </div>
+                <img id="floorPlanImage" class="result-image" alt="Floor Plan">
+                <div class="download-buttons">
+                    <button class="btn btn-download" onclick="downloadFloorPlan('floor-plan')">
+                        <i class="fas fa-download"></i> <span data-i18n="floor.btn.jpg">Download Floor Plan (JPG)</span>
+                    </button>
+                    <button class="btn btn-download" onclick="downloadFloorPlan('pdf')">
+                        <i class="fas fa-file-pdf"></i> <span data-i18n="floor.btn.pdf">Download Floor Plan (PDF)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-bolt"></i>
+                    <h2>Electrical Layout</h2>
+                </div>
+                <img id="electricalPlanImage" class="result-image" alt="Electrical Layout">
+                <div class="download-buttons">
+                    <button class="btn btn-download" onclick="downloadFloorPlan('electrical')">
+                        <i class="fas fa-download"></i> <span data-i18n="floor.btn.electric">Download Electrical Layout</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-faucet"></i>
+                    <h2>Plumbing Layout</h2>
+                </div>
+                <img id="plumbingPlanImage" class="result-image" alt="Plumbing Layout">
+                <div class="download-buttons">
+                    <button class="btn btn-download" onclick="downloadFloorPlan('plumbing')">
+                        <i class="fas fa-download"></i> <span data-i18n="floor.btn.plumbing">Download Plumbing Layout</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-columns"></i>
+                    <h2>Structural Column Plan</h2>
+                </div>
+                <img id="structuralPlanImage" class="result-image" alt="Structural Plan">
+                <div class="download-buttons">
+                    <button class="btn btn-download" onclick="downloadFloorPlan('structural')">
+                        <i class="fas fa-download"></i> <span data-i18n="floor.btn.structural">Download Structural Plan</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-file-alt"></i>
+                    <h2>Technical Specifications</h2>
+                </div>
+                <div id="technicalSpecs" style="padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                    <table class="material-table">
+                        <tr>
+                            <th data-i18n="materials.table.material">Parameter</th>
+                            <th data-i18n="materials.table.total">Value</th>
+                        </tr>
+                        <tr>
+                            <td data-i18n="materials.form.area">Total Built-up Area</td>
+                            <td id="specArea">-</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="form.bedrooms">Number of Rooms</td>
+                            <td id="specRooms">-</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="materials.form.thickness">Wall Thickness</td>
+                            <td>9 inches</td>
+                        </tr>
+                        <tr>
+                            <td>Ceiling Height</td>
+                            <td>10 feet</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="download-buttons" style="margin-top: 20px;">
+                    <button class="btn btn-download" onclick="downloadTechnicalReport()">
+                        <i class="fas fa-download"></i> <span data-i18n="floor.btn.report">Download Technical Report</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p><i class="fas fa-graduation-cap"></i> <span data-i18n="footer.created">Created by V.MANOJ AT TAKSHASHILA UNIVERSITY</span></p>
+        <div class="footer-links">
+            <a href="https://www.takshashilauniversity.ac.in" target="_blank"><i class="fas fa-university"></i> University</a>
+            <a href="https://www.coursera.org" target="_blank"><i class="fas fa-book"></i> Courses</a>
+            <a href="https://www.github.com" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://www.stackoverflow.com" target="_blank"><i class="fab fa-stack-overflow"></i> Stack Overflow</a>
+            <a href="https://www.w3schools.com" target="_blank"><i class="fas fa-code"></i> W3Schools</a>
+        </div>
+    </footer>
+
+    <script src="language.js"></script>
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script src="image-generator.js"></script>
+    <script src="floor-plan.js"></script>
+    <script>
+        function changeLanguage(lang) {
+            try {
+                if (typeof setLanguage === 'function') {
+                    setLanguage(lang);
+                } else {
+                    localStorage.setItem('selectedLanguage', lang);
+                }
+                setTimeout(function() {
+                    location.reload();
+                }, 100);
+            } catch (error) {
+                console.error('Error changing language:', error);
+                localStorage.setItem('selectedLanguage', lang);
+                location.reload();
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+            const langSelect = document.getElementById('languageSelectNav');
+            if (langSelect) {
+                langSelect.value = savedLang;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NANO-NEWS – NANO-BUILDS</title>
+    <meta name="description" content="NANO-NEWS: Daily Construction News, Education Hub, Jobs, Scholarships & Government Schemes for India">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', 'Segoe UI', sans-serif; }
+
+        /* ===== NANO-NEWS PAGE STYLES ===== */
+        .nano-news-hero {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1e293b 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 24px 24px;
+            margin-bottom: 30px;
+        }
+        .nano-news-hero::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at 70% 50%, rgba(249,115,22,0.15) 0%, transparent 60%);
+        }
+        .nano-news-hero h1 {
+            font-size: 42px; font-weight: 900;
+            background: linear-gradient(90deg, #f97316, #ea580c, #fbbf24);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px; position: relative;
+        }
+        .nano-news-hero p {
+            font-size: 16px; color: #94a3b8;
+            max-width: 600px; margin: 0 auto 20px; position: relative;
+        }
+        .live-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4);
+            color: #f87171; padding: 6px 16px; border-radius: 20px;
+            font-size: 12px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; position: relative;
+        }
+        .live-dot { width: 8px; height: 8px; background: #ef4444;
+            border-radius: 50%; animation: livePulse 1.5s infinite; }
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+        }
+
+        /* Sticky Nav */
+        .nano-news-nav {
+            position: sticky; top: 70px; z-index: 900;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid #e2e8f0;
+            padding: 0; margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .nano-news-nav-inner {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; gap: 0; overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nano-news-nav-inner::-webkit-scrollbar { display: none; }
+        .nav-tab {
+            display: flex; align-items: center; gap: 8px;
+            padding: 16px 22px; font-size: 13px; font-weight: 600;
+            color: #64748b; cursor: pointer; border: none;
+            background: transparent; white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s; text-decoration: none;
+        }
+        .nav-tab:hover { color: #ea580c; background: #fff7ed; }
+        .nav-tab.active { color: #ea580c; border-bottom-color: #ea580c; background: #fff7ed; }
+        .nav-tab i { font-size: 15px; }
+
+        /* Section Titles */
+        .section-title {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 25px;
+        }
+        .section-title-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+        }
+        .section-title h2 {
+            font-size: 26px; font-weight: 800; color: #0f172a;
+            margin: 0;
+        }
+        .section-title p { font-size: 13px; color: #64748b; margin: 0; }
+
+        /* News Cards Grid */
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px; }
+
+        /* Construction News Card */
+        .cn-card {
+            background: white; border-radius: 16px;
+            border: 1px solid #e2e8f0; overflow: hidden;
+            transition: all 0.3s; position: relative;
+        }
+        .cn-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); border-color: #f97316; }
+        .cn-card-img {
+            height: 180px; position: relative; overflow: hidden;
+        }
+        .cn-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .cn-card:hover .cn-card-img img { transform: scale(1.06); }
+        .cn-card-img-fallback {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 52px;
+        }
+        .cn-badge {
+            position: absolute; top: 10px; left: 10px;
+            padding: 4px 10px; border-radius: 6px;
+            font-size: 10px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .badge-breaking { background: #ef4444; color: white; }
+        .badge-trending { background: #f97316; color: white; }
+        .badge-new { background: #10b981; color: white; }
+        .badge-govt { background: #6366f1; color: white; }
+        .badge-tech { background: #0ea5e9; color: white; }
+        .cn-card-body { padding: 18px; }
+        .cn-meta {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 11px; color: #94a3b8; margin-bottom: 10px; flex-wrap: wrap;
+        }
+        .cn-meta span { display: flex; align-items: center; gap: 4px; }
+        .cn-card-body h3 { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 10px; line-height: 1.4; }
+        .cn-card-body p { font-size: 13px; color: #475569; line-height: 1.6; margin-bottom: 14px; }
+        .cn-card-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 18px; border-top: 1px solid #f1f5f9;
+        }
+        .cn-source { font-size: 11px; font-weight: 600; color: #64748b; }
+        .read-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 7px 14px; background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white; border-radius: 8px; font-size: 12px; font-weight: 600;
+            text-decoration: none; transition: all 0.3s;
+        }
+        .read-btn:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(234,88,12,0.4); }
+
+        /* Filter tabs */
+        .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+        .filter-tab {
+            padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 600;
+            cursor: pointer; border: 2px solid #e2e8f0; background: white;
+            color: #64748b; transition: all 0.3s;
+        }
+        .filter-tab.active, .filter-tab:hover {
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-color: transparent; color: white;
+        }
+
+        /* Search Bar */
+        .global-search {
+            display: flex; gap: 12px; margin-bottom: 25px;
+        }
+        .global-search input {
+            flex: 1; padding: 14px 20px; border: 2px solid #e2e8f0;
+            border-radius: 12px; font-size: 15px; outline: none;
+            transition: border-color 0.3s;
+        }
+        .global-search input:focus { border-color: #f97316; }
+        .global-search button {
+            padding: 14px 22px; background: linear-gradient(135deg, #f97316, #ea580c);
+            color: white; border: none; border-radius: 12px; cursor: pointer;
+            font-size: 16px; transition: all 0.3s;
+        }
+        .global-search button:hover { transform: scale(1.05); }
+
+        /* Newspaper Aggregator */
+        .paper-selector {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px;
+            margin-bottom: 30px;
+        }
+        .paper-card {
+            padding: 18px 14px; border: 2px solid #e2e8f0; border-radius: 14px;
+            text-align: center; cursor: pointer; transition: all 0.3s;
+            background: white;
+        }
+        .paper-card:hover, .paper-card.active {
+            border-color: #f97316; background: #fff7ed;
+            transform: translateY(-3px); box-shadow: 0 8px 20px rgba(249,115,22,0.15);
+        }
+        .paper-card .paper-emoji { font-size: 32px; margin-bottom: 8px; }
+        .paper-card h4 { font-size: 13px; font-weight: 700; color: #0f172a; margin: 0 0 4px; }
+        .paper-card p { font-size: 11px; color: #94a3b8; margin: 0; }
+        .headline-list { display: flex; flex-direction: column; gap: 12px; }
+        .headline-item {
+            padding: 15px 18px; background: white; border-radius: 12px;
+            border: 1px solid #e2e8f0; display: flex; justify-content: space-between;
+            align-items: center; transition: all 0.3s; gap: 15px;
+        }
+        .headline-item:hover { border-color: #f97316; background: #fff7ed; transform: translateX(4px); }
+        .headline-item .hl-info h4 { font-size: 14px; font-weight: 600; color: #0f172a; margin: 0 0 5px; }
+        .headline-item .hl-meta { display: flex; gap: 10px; font-size: 11px; color: #94a3b8; }
+        .hl-cat { padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; background: #f1f5f9; color: #475569; }
+        .headline-item a {
+            flex-shrink: 0; padding: 7px 14px; background: #0f172a;
+            color: white; border-radius: 8px; font-size: 11px; font-weight: 600;
+            text-decoration: none; white-space: nowrap; transition: all 0.3s;
+        }
+        .headline-item a:hover { background: #ea580c; }
+
+        /* Education Hub */
+        .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .edu-card {
+            background: white; border-radius: 16px; padding: 22px;
+            border: 1px solid #e2e8f0; transition: all 0.3s; position: relative;
+        }
+        .edu-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); border-color: #f97316; }
+        .edu-card-icon {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; margin-bottom: 15px;
+        }
+        .edu-card h3 { font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+        .edu-card p { font-size: 13px; color: #64748b; margin-bottom: 12px; line-height: 1.5; }
+        .edu-type-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 10px; border-radius: 6px;
+            font-size: 11px; font-weight: 600; margin-bottom: 14px;
+        }
+        .edu-links { display: flex; flex-direction: column; gap: 8px; }
+        .edu-link {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 9px 12px; background: #f8fafc; border-radius: 8px;
+            text-decoration: none; color: #0f172a; font-size: 13px; font-weight: 500;
+            transition: all 0.3s; border: 1px solid #e2e8f0;
+        }
+        .edu-link:hover { background: #fff7ed; border-color: #f97316; color: #ea580c; }
+        .edu-link span { font-size: 11px; color: #94a3b8; }
+
+        /* Exam Cards */
+        .exam-card {
+            background: white; border-radius: 16px; padding: 22px;
+            border-left: 5px solid #6366f1; border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        .exam-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .exam-card.govt { border-left-color: #6366f1; }
+        .exam-card.entrance { border-left-color: #10b981; }
+        .exam-card.private { border-left-color: #f59e0b; }
+        .exam-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .exam-card h3 { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px; }
+        .exam-card .exam-date { font-size: 12px; color: #64748b; display: flex; align-items: center; gap: 5px; }
+        .exam-status {
+            padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700;
+            white-space: nowrap;
+        }
+        .status-upcoming { background: #fef3c7; color: #92400e; }
+        .status-ongoing { background: #d1fae5; color: #065f46; }
+        .status-closed { background: #fee2e2; color: #991b1b; }
+        .exam-card p { font-size: 13px; color: #475569; margin-bottom: 12px; line-height: 1.5; }
+        .apply-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 9px 16px; background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white; border-radius: 10px; font-size: 13px; font-weight: 600;
+            text-decoration: none; transition: all 0.3s;
+        }
+        .apply-btn:hover { transform: scale(1.04); box-shadow: 0 4px 15px rgba(99,102,241,0.4); }
+        .apply-btn.green { background: linear-gradient(135deg, #10b981, #059669); }
+        .apply-btn.orange { background: linear-gradient(135deg, #f97316, #ea580c); }
+
+        /* Job Cards */
+        .job-card {
+            background: white; border-radius: 16px; padding: 22px;
+            border: 1px solid #e2e8f0; transition: all 0.3s;
+        }
+        .job-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); border-color: #10b981; }
+        .job-card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .company-logo {
+            width: 50px; height: 50px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; font-weight: 800; color: white; flex-shrink: 0;
+        }
+        .job-card h3 { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 3px; }
+        .job-card .job-company { font-size: 13px; color: #64748b; margin: 0; }
+        .job-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .job-tag {
+            padding: 3px 10px; background: #f1f5f9; border-radius: 20px;
+            font-size: 11px; font-weight: 500; color: #475569;
+        }
+        .job-tag.salary { background: #d1fae5; color: #065f46; }
+        .job-tag.location { background: #e0e7ff; color: #4338ca; }
+        .job-card .job-footer { display: flex; justify-content: space-between; align-items: center; }
+        .job-district { font-size: 12px; font-weight: 600; color: #94a3b8; }
+
+        /* Scholarship Card */
+        .sc-card {
+            background: white; border-radius: 16px; padding: 22px;
+            border: 1px solid #e2e8f0; transition: all 0.3s; position: relative; overflow: hidden;
+        }
+        .sc-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+        .sc-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 4px; background: linear-gradient(90deg, #6366f1, #10b981);
+        }
+        .sc-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .sc-new-badge {
+            background: #10b981; color: white; padding: 3px 8px;
+            border-radius: 5px; font-size: 10px; font-weight: 700;
+        }
+        .sc-card h3 { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 6px; }
+        .sc-card .sc-issuer { font-size: 12px; color: #94a3b8; margin-bottom: 12px; display: flex; align-items: center; gap: 5px; }
+        .sc-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .sc-detail-item { font-size: 12px; color: #475569; }
+        .sc-detail-item strong { font-weight: 600; color: #0f172a; display: block; margin-bottom: 2px; }
+        .countdown-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 10px; background: #fee2e2; border-radius: 6px;
+            font-size: 11px; font-weight: 700; color: #991b1b; margin-bottom: 12px;
+        }
+        .countdown-chip.safe { background: #d1fae5; color: #065f46; }
+
+        /* Government Scheme Card */
+        .scheme-card {
+            background: white; border-radius: 16px; padding: 22px;
+            border: 1px solid #e2e8f0; transition: all 0.3s;
+        }
+        .scheme-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); border-color: #6366f1; }
+        .scheme-icon-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+        .scheme-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; flex-shrink: 0;
+        }
+        .scheme-card h3 { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 3px; }
+        .scheme-card .scheme-cat { font-size: 11px; color: #94a3b8; font-weight: 600; text-transform: uppercase; }
+        .scheme-card p { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 14px; }
+        .scheme-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .scheme-meta span { font-size: 11px; background: #f1f5f9; padding: 3px 8px; border-radius: 5px; color: #64748b; }
+
+        /* Portal Grid */
+        .portal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+        .portal-card {
+            background: white; border-radius: 14px; padding: 20px 15px;
+            text-align: center; border: 2px solid #e2e8f0; text-decoration: none;
+            transition: all 0.3s; color: #0f172a;
+        }
+        .portal-card:hover { border-color: #f97316; transform: translateY(-4px); box-shadow: 0 10px 25px rgba(249,115,22,0.15); }
+        .portal-card i { font-size: 32px; margin-bottom: 10px; display: block; }
+        .portal-card h4 { font-size: 13px; font-weight: 700; margin: 0 0 4px; }
+        .portal-card p { font-size: 11px; color: #94a3b8; margin: 0; }
+
+        /* Channel Cards */
+        .channel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+        .channel-card {
+            background: white; border-radius: 14px; padding: 22px 15px;
+            text-align: center; border: 2px solid #e2e8f0; text-decoration: none;
+            transition: all 0.3s; color: #0f172a; display: block;
+        }
+        .channel-card:hover { border-color: #ef4444; transform: translateY(-4px); box-shadow: 0 10px 25px rgba(239,68,68,0.1); }
+        .channel-emoji { font-size: 36px; margin-bottom: 10px; display: block; }
+        .channel-card h4 { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
+        .channel-card p { font-size: 11px; color: #94a3b8; margin: 0 0 10px; }
+        .live-chip {
+            display: inline-block; padding: 3px 8px; background: #ef4444;
+            color: white; border-radius: 4px; font-size: 10px; font-weight: 700;
+        }
+
+        /* Skill Cards */
+        .skill-card {
+            background: white; border-radius: 16px; padding: 22px;
+            border: 1px solid #e2e8f0; transition: all 0.3s; display: flex; gap: 16px; align-items: flex-start;
+        }
+        .skill-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-color: #6366f1; }
+        .skill-number {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 18px; font-weight: 800; flex-shrink: 0;
+        }
+        .skill-card h3 { font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 5px; }
+        .skill-card p { font-size: 13px; color: #64748b; margin-bottom: 10px; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .skill-platform {
+            padding: 3px 10px; border-radius: 20px; font-size: 11px;
+            font-weight: 600; background: #e0e7ff; color: #4338ca;
+            text-decoration: none; transition: all 0.2s;
+        }
+        .skill-platform:hover { background: #6366f1; color: white; }
+
+        /* Stats Banner (Mini) */
+        .mini-stats { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+        .mini-stat {
+            flex: 1; min-width: 120px; background: white; border-radius: 12px;
+            padding: 16px; display: flex; align-items: center; gap: 12px;
+            border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .mini-stat i { font-size: 24px; }
+        .mini-stat h4 { font-size: 20px; font-weight: 800; margin: 0 0 2px; }
+        .mini-stat p { font-size: 11px; color: #94a3b8; margin: 0; }
+
+        /* Sections Layout */
+        .nn-section { margin-bottom: 60px; scroll-margin-top: 130px; }
+        .nn-section-header {
+            background: linear-gradient(135deg, #f8fafc, #fff);
+            border-radius: 16px; padding: 22px 28px;
+            border: 1px solid #e2e8f0; margin-bottom: 25px;
+            display: flex; align-items: center; justify-content: space-between; gap: 15px;
+            flex-wrap: wrap;
+        }
+        .nn-section-header-left { display: flex; align-items: center; gap: 16px; }
+        .section-icon-box {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center; font-size: 24px;
+        }
+        .nn-section-header h2 { font-size: 24px; font-weight: 800; color: #0f172a; margin: 0 0 4px; }
+        .nn-section-header p { font-size: 13px; color: #64748b; margin: 0; }
+        .view-all-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+            text-decoration: none; transition: all 0.3s; border: 2px solid #e2e8f0;
+            background: white; color: #64748b;
+        }
+        .view-all-btn:hover { border-color: #f97316; color: #ea580c; }
+
+        /* Districts Tab for Jobs */
+        .district-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .district-pill {
+            padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
+            cursor: pointer; border: 2px solid #e2e8f0; background: white;
+            color: #64748b; transition: all 0.3s;
+        }
+        .district-pill.active, .district-pill:hover {
+            background: #0f172a; border-color: #0f172a; color: white;
+        }
+
+        /* Lang filter */
+        .lang-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .lang-pill {
+            padding: 7px 16px; border-radius: 20px; font-size: 12px; font-weight: 600;
+            cursor: pointer; border: 2px solid #e2e8f0; background: white;
+            color: #64748b; transition: all 0.3s; display: flex; align-items: center; gap: 6px;
+        }
+        .lang-pill.active, .lang-pill:hover {
+            background: linear-gradient(135deg, #f97316, #ea580c); border-color: transparent; color: white;
+        }
+
+        /* Separator */
+        .section-divider {
+            height: 1px; background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+            margin: 50px 0;
+        }
+
+        @media (max-width: 768px) {
+            .nano-news-hero h1 { font-size: 28px; }
+            .news-grid { grid-template-columns: 1fr; }
+            .edu-grid { grid-template-columns: 1fr; }
+            .nn-section-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="dashboard.html" class="nav-logo">
+                <i class="fas fa-microchip"></i>
+                <span class="nano-logo-text">NANO<span class="nano-suffix">-BUILDS</span></span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="dashboard.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="ai-design.html"><i class="fas fa-magic"></i> AI Design</a></li>
+                <li><a href="land-input.html"><i class="fas fa-ruler-combined"></i> Land Input</a></li>
+                <li><a href="image-transform.html"><i class="fas fa-image"></i> Image Transform</a></li>
+                <li><a href="interior-design.html"><i class="fas fa-couch"></i> Interior</a></li>
+                <li><a href="3d-visualization.html"><i class="fas fa-cube"></i> 3D View</a></li>
+                <li><a href="materials.html"><i class="fas fa-calculator"></i> Materials</a></li>
+                <li><a href="floor-plan.html"><i class="fas fa-drafting-compass"></i> Floor Plan</a></li>
+                <li><a href="builders.html"><i class="fas fa-handshake"></i> Builders</a></li>
+                <li><a href="nano-news.html" class="active"><i class="fas fa-newspaper"></i> NANO-NEWS</a></li>
+            </ul>
+            <div class="user-info">
+                <select id="languageSelectNav" class="language-select">
+                    <option value="en">🇬🇧 EN</option>
+                    <option value="ta">🇮🇳 TA</option>
+                </select>
+                <span><i class="fas fa-user"></i> <span id="usernameDisplay"></span></span>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- NANO-NEWS HERO -->
+    <div class="nano-news-hero">
+        <div class="live-badge"><div class="live-dot"></div> LIVE UPDATES</div>
+        <h1 style="margin-top:16px;">🧩 NANO-NEWS</h1>
+        <p>News, Education & Opportunities — All in one place for Builders, Students & Job Seekers</p>
+        <div class="global-search" style="max-width:600px; margin:0 auto;">
+            <input type="text" id="globalSearchInput" placeholder="🔍 Search news, jobs, scholarships, schemes..." oninput="globalSearch(this.value)">
+            <button onclick="globalSearch(document.getElementById('globalSearchInput').value)"><i class="fas fa-search"></i></button>
+        </div>
+    </div>
+
+    <!-- STICKY NAV TABS -->
+    <div class="nano-news-nav">
+        <div class="nano-news-nav-inner">
+            <a class="nav-tab active" href="#construction-news" onclick="setActiveTab(this)"><i class="fas fa-hard-hat"></i> Construction News</a>
+            <a class="nav-tab" href="#newspaper" onclick="setActiveTab(this)"><i class="fas fa-newspaper"></i> Newspapers</a>
+            <a class="nav-tab" href="#education" onclick="setActiveTab(this)"><i class="fas fa-graduation-cap"></i> Education Hub</a>
+            <a class="nav-tab" href="#exams" onclick="setActiveTab(this)"><i class="fas fa-pen-alt"></i> Exam Updates</a>
+            <a class="nav-tab" href="#jobs" onclick="setActiveTab(this)"><i class="fas fa-briefcase"></i> Jobs & Internships</a>
+            <a class="nav-tab" href="#skills" onclick="setActiveTab(this)"><i class="fas fa-brain"></i> Skill Dev</a>
+            <a class="nav-tab" href="#scholarships" onclick="setActiveTab(this)"><i class="fas fa-award"></i> Scholarships</a>
+            <a class="nav-tab" href="#govt-schemes" onclick="setActiveTab(this)"><i class="fas fa-landmark"></i> Govt Schemes</a>
+            <a class="nav-tab" href="#portals" onclick="setActiveTab(this)"><i class="fas fa-link"></i> Portals</a>
+            <a class="nav-tab" href="#channels" onclick="setActiveTab(this)"><i class="fas fa-tv"></i> News Channels</a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content" style="padding-top:0;">
+
+        <!-- Mini Stats -->
+        <div class="mini-stats">
+            <div class="mini-stat"><i class="fas fa-newspaper" style="color:#f97316"></i><div><h4>20+</h4><p>Daily Headlines</p></div></div>
+            <div class="mini-stat"><i class="fas fa-briefcase" style="color:#10b981"></i><div><h4>500+</h4><p>Job Openings</p></div></div>
+            <div class="mini-stat"><i class="fas fa-award" style="color:#6366f1"></i><div><h4>30+</h4><p>Active Scholarships</p></div></div>
+            <div class="mini-stat"><i class="fas fa-landmark" style="color:#0ea5e9"></i><div><h4>15+</h4><p>Govt Schemes</p></div></div>
+            <div class="mini-stat"><i class="fas fa-pen-alt" style="color:#f59e0b"></i><div><h4>12+</h4><p>Upcoming Exams</p></div></div>
+        </div>
+
+        <!-- ===== SECTION 1: CONSTRUCTION NEWS ===== -->
+        <div id="construction-news" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background: linear-gradient(135deg,#f97316,#ea580c);">🏗️</div>
+                    <div>
+                        <h2>Builders & Construction News</h2>
+                        <p>Real estate market trends, infrastructure projects & construction technology — Updated daily</p>
+                    </div>
+                </div>
+                <div class="live-badge"><div class="live-dot"></div> Live Feed</div>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterNews(this,'all')">All</button>
+                <button class="filter-tab" onclick="filterNews(this,'projects')">🏛️ Projects</button>
+                <button class="filter-tab" onclick="filterNews(this,'realestate')">🏠 Real Estate</button>
+                <button class="filter-tab" onclick="filterNews(this,'technology')">⚙️ Technology</button>
+                <button class="filter-tab" onclick="filterNews(this,'government')">🏛️ Government</button>
+                <button class="filter-tab" onclick="filterNews(this,'material')">🧱 Materials</button>
+            </div>
+
+            <div class="news-grid" id="construction-news-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 2: NEWSPAPER AGGREGATOR ===== -->
+        <div id="newspaper" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);">📰</div>
+                    <div>
+                        <h2>Newspaper Aggregator</h2>
+                        <p>Read top headlines from Indian newspapers in multiple languages</p>
+                    </div>
+                </div>
+            </div>
+            <div class="lang-pills">
+                <div class="lang-pill active" onclick="filterLang(this,'tamil')">🇮🇳 Tamil</div>
+                <div class="lang-pill" onclick="filterLang(this,'english')">🇬🇧 English</div>
+                <div class="lang-pill" onclick="filterLang(this,'hindi')">🇮🇳 Hindi</div>
+                <div class="lang-pill" onclick="filterLang(this,'telugu')">🇮🇳 Telugu</div>
+                <div class="lang-pill" onclick="filterLang(this,'bengali')">🇮🇳 Bengali</div>
+                <div class="lang-pill" onclick="filterLang(this,'malayalam')">🇮🇳 Malayalam</div>
+            </div>
+            <div class="paper-selector" id="paper-selector-grid">
+                <!-- Populated by JS -->
+            </div>
+            <div class="headline-list" id="headline-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 3: EDUCATION HUB ===== -->
+        <div id="education" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#10b981,#059669);">🎓</div>
+                    <div>
+                        <h2>Education Hub – Study Materials</h2>
+                        <p>Top subject materials, notes, PDFs, and online resources for engineering & arts students</p>
+                    </div>
+                </div>
+            </div>
+            <div class="edu-grid" id="study-materials-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 4: EXAM UPDATES ===== -->
+        <div id="exams" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">📝</div>
+                    <div>
+                        <h2>Exam Updates 2026</h2>
+                        <p>Government, Entrance & Private hiring exam schedules with direct apply links</p>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterExams(this,'all')">All Exams</button>
+                <button class="filter-tab" onclick="filterExams(this,'govt')">🏛️ Govt (UPSC/TNPSC)</button>
+                <button class="filter-tab" onclick="filterExams(this,'entrance')">📚 Entrance (JEE/NEET)</button>
+                <button class="filter-tab" onclick="filterExams(this,'private')">💼 Private Hiring</button>
+            </div>
+            <div class="edu-grid" id="exams-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 5: JOBS & INTERNSHIPS ===== -->
+        <div id="jobs" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#10b981,#059669);">💼</div>
+                    <div>
+                        <h2>Jobs & Internships – Tamil Nadu District Wise</h2>
+                        <p>Top companies with job vacancies and internship opportunities across all TN districts</p>
+                    </div>
+                </div>
+            </div>
+            <div class="district-pills" id="district-pills">
+                <!-- Populated by JS -->
+            </div>
+            <div class="news-grid" id="jobs-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 6: SKILL DEVELOPMENT ===== -->
+        <div id="skills" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">🧠</div>
+                    <div>
+                        <h2>Skill Development</h2>
+                        <p>Trending skills for 2026 with free and paid course links from top platforms</p>
+                    </div>
+                </div>
+            </div>
+            <div class="edu-grid" id="skills-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 7: SCHOLARSHIPS ===== -->
+        <div id="scholarships" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#6366f1,#a855f7);">🏆</div>
+                    <div>
+                        <h2>Scholarships 2026</h2>
+                        <p>Active scholarships for students — with eligibility, deadlines & direct apply links</p>
+                    </div>
+                </div>
+            </div>
+            <div class="news-grid" id="scholarships-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 8: GOVERNMENT SCHEMES ===== -->
+        <div id="govt-schemes" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);">🏛️</div>
+                    <div>
+                        <h2>Government Schemes</h2>
+                        <p>Active Central & State Government schemes for Agriculture, Education, Housing & more</p>
+                    </div>
+                </div>
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterSchemes(this,'all')">All</button>
+                <button class="filter-tab" onclick="filterSchemes(this,'agriculture')">🌾 Agriculture</button>
+                <button class="filter-tab" onclick="filterSchemes(this,'education')">🎓 Education</button>
+                <button class="filter-tab" onclick="filterSchemes(this,'housing')">🏠 Housing</button>
+                <button class="filter-tab" onclick="filterSchemes(this,'health')">🏥 Health</button>
+            </div>
+            <div class="news-grid" id="schemes-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 9: DIRECT PORTALS ===== -->
+        <div id="portals" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#f59e0b,#d97706);">🔗</div>
+                    <div>
+                        <h2>Direct Access Portals</h2>
+                        <p>Quick links to scholarship, education & government portals</p>
+                    </div>
+                </div>
+            </div>
+            <div class="portal-grid" id="portals-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- ===== SECTION 10: NEWS CHANNELS ===== -->
+        <div id="channels" class="nn-section">
+            <div class="nn-section-header">
+                <div class="nn-section-header-left">
+                    <div class="section-icon-box" style="background:linear-gradient(135deg,#ef4444,#dc2626);">📺</div>
+                    <div>
+                        <h2>News Channels</h2>
+                        <p>Click to access live broadcasts from top Tamil & English news channels</p>
+                    </div>
+                </div>
+            </div>
+            <div class="channel-grid" id="channels-grid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+    </div><!-- end main-content -->
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p><i class="fas fa-graduation-cap"></i> Created by V.MANOJ AT TAKSHASHILA UNIVERSITY | NANO-BUILDS Platform</p>
+        <div class="footer-links">
+            <a href="dashboard.html"><i class="fas fa-home"></i> Home</a>
+            <a href="builders.html"><i class="fas fa-handshake"></i> Builders</a>
+            <a href="nano-news.html"><i class="fas fa-newspaper"></i> NANO-NEWS</a>
+        </div>
+    </footer>
+
+    <script src="language.js"></script>
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script src="nano-news.js"></script>
+</body>
+</html>
